@@ -1,0 +1,29 @@
+dn: dc=company,dc=com
+objectclass: top
+objectclass: domain
+dc: company
+
+dn: ou=people,dc=company,dc=com
+objectclass: top
+objectclass: organizationalUnit
+ou: people
+
+dn: uid=john,ou=people,dc=company,dc=com
+objectclass: top
+objectclass: person
+objectclass: inetOrgPerson
+uid: john
+cn: John Doe
+sn: Doe
+mail: john@company.com
+userpassword: ldappass
+
+dn: uid=jane,ou=people,dc=company,dc=com
+objectclass: top
+objectclass: person
+objectclass: inetOrgPerson
+uid: jane
+cn: Jane Smith
+sn: Smith
+mail: jane@company.com
+userpassword: ldappass

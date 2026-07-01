@@ -1,0 +1,40 @@
+logging:
+  level:
+    org.springframework.security.ldap: DEBUG
+    org.springframework.ldap: DEBUG
+    org.springframework.security.authentication: DEBUG
+
+spring:
+  datasource:
+    url: jdbc:h2:mem:authdb
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  # ---- Embedded LDAP for demo ----
+  # Remove this block in production and replace with the real server config below.
+  ldap:
+    embedded:
+      base-dn: dc=company,dc=com
+      port: 8389
+      ldif: classpath:ldap-users.ldif
+    # Context source base — FilterBasedLdapUserSearch resolves its searchBase
+    # relative to this. Without it, the search runs at the root and finds nothing.
+    base: dc=company,dc=com
+
+  # ---- Real LDAP server (uncomment in production) ----
+  # ldap:
+  #   urls: ldap://your-ldap-host:389
+  #   base: dc=company,dc=com
+  #   username: cn=admin,dc=company,dc=com   # manager/bind DN (if needed)
+  #   password: your-bind-password
+
+# Emails ending with this domain are routed to LDAP.
+# Everything else falls through to the local JPA database.
+app:
+  ldap-domain: "@company.com"
